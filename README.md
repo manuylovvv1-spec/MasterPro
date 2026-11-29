@@ -33,3 +33,7 @@ Deploy the contents of this folder to any static HTTPS host. Configure Supabase 
 - Database RLS policies remain the final authority for every operation.
 - The training catalog is intentionally read-only here; content remains unpublished until factory-source procedures have been verified by a technical reviewer.
 - Test each workflow in a non-production test company before onboarding paying organizations.
+
+## Password recovery
+
+The login screen includes a password recovery action. Supabase Auth email delivery and the deployed site URL must be configured in Authentication URL settings (Site URL / Redirect URLs). The recovery link returns to this panel, where a new password can be saved.
