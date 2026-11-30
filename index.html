@@ -82,5 +82,12 @@ window.modalTransmission=()=>modal('Новое семейство трансми
 window.go=setPage;
 start();
 })();
+document.addEventListener("touchmove",function(e){
+  if(e.touches && e.touches.length > 1) e.preventDefault();
+},{passive:false});
+
+document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});
+document.addEventListener("gestureend",e=>e.preventDefault(),{passive:false});
 </script>
 </body></html>
