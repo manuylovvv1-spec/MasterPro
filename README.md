@@ -1,39 +1,26 @@
-# MASTER PRO — Platform Admin Panel
+# MASTER PRO — Mobile-first admin panel
 
-Responsive static web admin panel connected to the dedicated Supabase project `tcennvdlxzkcrocgwrud`.
+Static web admin panel for the existing Supabase project `MASTER PRO` (`tcennvdlxzkcrocgwrud`).
 
-## Run locally
+## Included
+- Responsive layout for desktop, tablet and phone (mobile navigation and stacked table cards).
+- Supabase email/password authentication.
+- Explicit `platform_admins` gate before the dashboard is shown.
+- Dashboard, companies, branches, organization memberships, subscriptions, license keys, courses/levels, technology cards, transmission families and platform audit log.
+- CRUD actions use the existing `public` schema and existing RLS policies. No schema changes are made by this package.
+- License key is generated in the browser; only SHA-256 hash is stored in `public.licenses`. The raw key is shown once.
 
-1. Extract the ZIP.
-2. Serve this folder over HTTP (for example: `python3 -m http.server 8080`).
-3. Open `http://localhost:8080`.
-4. Sign in with the platform administrator account `Mnvv093@gmail.com`.
+## Run
+1. Upload the folder contents to a static host (GitHub Pages works; `index.html` must be at the published root).
+2. Open the site and sign in with the platform administrator's Supabase Auth account.
+3. The panel verifies membership in `public.platform_admins` before showing admin data.
 
-The browser uses the Supabase publishable key only. Never put a service-role key in this frontend.
+## Security notes
+- Uses only the Supabase publishable key in the browser; never add a `service_role` or secret key to this project.
+- Authorization is enforced by Supabase Auth + RLS. The admin UI does not bypass database policies.
+- Creating Auth users / sending invitations is intentionally not implemented in this static frontend because it requires a trusted server-side Auth Admin API / Edge Function. The employees page currently lists existing organization memberships.
+- Configure Supabase Auth redirect URLs for the deployed domain before production use.
+- Enable leaked-password protection in Supabase Auth before opening public registration (the panel itself does not expose registration).
 
-## Included sections
-
-- Platform overview
-- Companies and status changes
-- Branches
-- Company members and invitation via the `platform-invite-member` Edge Function
-- Draft/published subscription plans
-- Company subscriptions
-- License issuance (only SHA-256 hash is stored; raw key is shown once)
-- Training catalog and transmission encyclopedia (read-only in this first admin build)
-- Platform audit log
-
-## Deployment
-
-Deploy the contents of this folder to any static HTTPS host. Configure Supabase Auth email delivery (SMTP) before testing invitations. The Edge Function `platform-invite-member` must be deployed in the same Supabase project and have its required server-side secrets configured by Supabase; never add service-role secrets to this folder.
-
-## Notes
-
-- This panel is a first working admin interface, not a complete production SaaS client application.
-- Database RLS policies remain the final authority for every operation.
-- The training catalog is intentionally read-only here; content remains unpublished until factory-source procedures have been verified by a technical reviewer.
-- Test each workflow in a non-production test company before onboarding paying organizations.
-
-## Password recovery
-
-The login screen includes a password recovery action. Supabase Auth email delivery and the deployed site URL must be configured in Authentication URL settings (Site URL / Redirect URLs). The recovery link returns to this panel, where a new password can be saved.
+## Mobile
+Optimized for 360px–430px wide viewports, safe-area bottom navigation, 44px-class touch controls, and card-style table rows under 720px.
